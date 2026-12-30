@@ -41,6 +41,8 @@ Then fill in the folders the check reports as missing:
 3. **Check again:** `uv run call-desk check`. Lines marked `MISSING` are expected
    for the demo zone until you run zone-prospector and site-audit for it. The page
    still opens and says which zones are waiting for data.
+   `check` also ends with a count of problems and exits with an error until the
+   zone data exists. That is expected on a fresh install.
 
 Start the desk:
 
