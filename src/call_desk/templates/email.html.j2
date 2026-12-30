@@ -1,0 +1,101 @@
+{% extends "base.html.j2" %}
+{% block title %}Email · {{ p.name }} · call-desk{% endblock %}
+{% block content %}
+<h1>Email: {{ p.name }}</h1>
+
+{% if banner %}<p class="notice ok">{{ banner }}</p>{% endif %}
+{% if warning %}<p class="notice">{{ warning }}</p>{% endif %}
+{% if error %}<pre class="notice error outcome-error">{{ error }}</pre>{% endif %}
+
+<section>
+  <h2>To</h2>
+  {% if p.email_best %}
+  <p class="copy-row">
+    <code id="email-address">{{ p.email_best }}</code>
+    <button type="button" data-copy="#email-address">Copy</button>
+    {% if p.email_is_generic == "yes" %}<span class="badge">generic</span>{% endif %}
+  </p>
+  {% if templates_on and not address %}
+  <p class="notice">This address can't be put in a Thunderbird link safely. Copy it by hand.</p>
+  {% endif %}
+  {% else %}
+  <p class="muted">No email address in the CSV.</p>
+  {% endif %}
+</section>
+
+{% if templates_on %}
+<section>
+  <h2>Draft</h2>
+  <form method="get" action="/p/{{ p.place_id }}/email" class="template-pick">
+    <label>Template
+      <select name="t" id="template-select">
+        {% for key, label in template_options %}
+        <option value="{{ key }}"{% if key == template_key %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <noscript><button type="submit">Load</button></noscript>
+    <span class="muted">Situation: {{ situation_label }}</span>
+  </form>
+
+  {% if draft %}
+  <form id="email-draft" method="post" action="/p/{{ p.place_id }}/email/sent"
+    data-address="{{ address }}" data-marker-pattern="{{ marker_pattern }}">
+    <input type="hidden" name="template" value="{{ template_key }}">
+    <input type="hidden" name="event" value="{{ mark_event }}">
+
+    <label class="draft-field">Subject
+      <input type="text" id="draft-subject" name="subject" value="{{ draft.subject }}">
+    </label>
+    <label class="draft-field">Body
+      <textarea id="draft-body" class="draft-body" rows="18" spellcheck="true">
+{#- The browser drops one newline right after <textarea>; this keeps the text exact. #}
+{{ draft.body }}</textarea>
+    </label>
+    {% if draft.signature %}
+    <div class="draft-field">Signature <span class="muted">(edit it in the template file)</span>
+      <pre id="draft-signature" class="draft-signature">{{ draft.signature }}</pre>
+    </div>
+    {% endif %}
+
+    <p id="draft-guard" class="notice error"{% if not markers and address %} hidden{% endif %}>
+      {%- if not address %}No email address that can go in a link.{% endif %}
+      {%- if markers %} Fill in before sending: {{ markers | join(", ") }}{% endif -%}
+    </p>
+    <p id="draft-long" class="notice" hidden>
+      This email is long for a Thunderbird link. If anything is cut off, use the Copy buttons.
+    </p>
+
+    <p class="draft-actions">
+      <button type="button" id="open-mail"{% if markers or not address %} disabled{% endif %}>Open in Thunderbird</button>
+      <button type="button" data-copy="#draft-subject">Copy subject</button>
+      <button type="button" id="copy-full">Copy body + signature</button>
+    </p>
+
+    <p class="draft-actions">
+      {% if mark_event %}
+      <button type="submit" id="mark-sent" data-confirm="Log {{ mark_event }} as sent?">Mark {{ mark_event }} sent</button>
+      <span class="muted">After you've pressed Send in Thunderbird. Logs {{ mark_event }} with the subject.</span>
+      {% else %}
+      <button type="submit" id="mark-sent" data-confirm="Add an &quot;emailed&quot; line to the notes file?">Add "emailed" to notes</button>
+      <span class="muted">The step due is {{ p.next_action or "none" }}, so this only adds a line to the notes file.</span>
+      {% endif %}
+    </p>
+  </form>
+  {% else %}
+  <p class="notice error">{{ draft_problem }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<section>
+  <h2>Findings summary{% if templates_on %} <span class="muted">(for checking the draft)</span>{% endif %}</h2>
+  {% if note %}<p class="notice">{{ note }}</p>{% endif %}
+  {% if summary %}
+  <p><button type="button" data-copy="#summary">Copy</button></p>
+  <pre id="summary" class="summary">{{ summary }}</pre>
+  {% elif not note %}
+  <p class="muted">site-audit has no summary text for this prospect.</p>
+  {% endif %}
+</section>
+{% endblock %}

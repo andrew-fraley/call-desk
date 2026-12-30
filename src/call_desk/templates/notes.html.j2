@@ -1,0 +1,61 @@
+{% extends "base.html.j2" %}
+{% block title %}Notes · {{ p.name }} · call-desk{% endblock %}
+{% block content %}
+<div class="notes-head">
+  <h1>Notes: {{ p.name }}</h1>
+  <span id="notes-status" class="notes-status" aria-live="polite">Saved</span>
+</div>
+<p class="muted">File: <code>{{ path }}</code></p>
+
+{% if banner %}<p class="notice ok">{{ banner }}</p>{% endif %}
+{% if warning %}<p class="notice">{{ warning }}</p>{% endif %}
+{% if error %}<pre class="notice error outcome-error">{{ error }}</pre>{% endif %}
+
+<div id="notes-conflict" class="notice error" hidden>
+  File changed outside the desk. Your text is kept in the box and in this browser.
+  <button type="button" id="notes-reload">Reload</button>
+</div>
+
+{# The textarea belongs to the outcome form, so "Log outcome" saves the notes first. #}
+<form id="outcome-form" method="post" action="/p/{{ p.place_id }}/outcome">
+  <input type="hidden" name="base_hash" id="notes-base-hash" value="{{ base_hash }}">
+  <textarea id="notes-editor" name="content" class="notes-editor" spellcheck="true"
+    data-place-id="{{ p.place_id }}" data-base-hash="{{ base_hash }}"
+    {%- if logged %} data-clear-backup="1"{% endif %}>
+{#- The browser drops one newline right after <textarea>, so this one keeps a file's
+    own leading newline intact. #}
+{{ content }}</textarea>
+
+  <fieldset class="outcome">
+    <legend>Log outcome</legend>
+    <label>Event
+      <select name="event" id="outcome-event" data-confirm="{{ confirm_events | join(' ') }}">
+        {% for event in events %}
+        <option value="{{ event }}"{% if event == form.event or (not form.event and loop.first and event == p.next_action) %} selected{% endif %}>{{ event }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Call result
+      <select name="call_result">
+        <option value="">(none)</option>
+        {% for result in call_results %}
+        <option value="{{ result }}"{% if result == form.call_result %} selected{% endif %}>{{ result }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Spoke to <input type="text" name="spoke_to" maxlength="200" value="{{ form.spoke_to }}"></label>
+    <label>Email I got <input type="email" name="email" maxlength="200" value="{{ form.email }}"></label>
+    <label class="wide">One-line summary <input type="text" name="summary" maxlength="200" value="{{ form.summary }}"></label>
+    <p class="muted wide">Saves the notes, runs <code>prospector log</code>, refreshes the CSV and adds an outcome line to the notes.</p>
+    <p class="wide"><button type="submit" id="outcome-submit">Log outcome</button></p>
+  </fieldset>
+</form>
+
+<section id="notes-kept"{% if not kept_text %} hidden{% endif %}>
+  <h2>Your unsaved text</h2>
+  <p class="muted">The file changed after this was typed, so it was not saved. Copy what you need into the notes above, then discard it.</p>
+  <textarea id="notes-kept-text" class="notes-editor" readonly>
+{{ kept_text }}</textarea>
+  <p><button type="button" id="notes-kept-discard">Discard</button></p>
+</section>
+{% endblock %}

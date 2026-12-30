@@ -1,0 +1,12 @@
+{% extends "base.html.j2" %}
+{% block title %}Reference · call-desk{% endblock %}
+{% block content %}
+<h1>Reference</h1>
+<ul>
+  {% for name, path in docs.items() %}
+  <li><a href="/ref/{{ name }}">{{ name }}</a> <span class="muted">{{ path.name }}</span></li>
+  {% else %}
+  <li class="muted">No reference docs configured.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

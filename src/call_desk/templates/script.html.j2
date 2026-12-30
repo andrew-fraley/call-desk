@@ -1,0 +1,11 @@
+{% extends "base.html.j2" %}
+{% block title %}Script · {{ p.name }} · call-desk{% endblock %}
+{% block content %}
+{% if note %}<p class="notice">{{ note }}</p>{% endif %}
+{% if doc is none %}
+<p class="notice error">Script file not found: {{ script_path }}</p>
+<p>Start from <code>examples/call-script.example.md</code> in the call-desk folder: copy it to that path and edit it.</p>
+{% else %}
+{% include "_doc.html.j2" %}
+{% endif %}
+{% endblock %}

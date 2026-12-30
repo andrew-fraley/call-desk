@@ -1,0 +1,36 @@
+{% from "_phone.html.j2" import phone_link -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}call-desk{% endblock %}</title>
+  <link rel="stylesheet" href="/static/desk.css">
+</head>
+<body>
+  <header class="desk-nav">
+    <nav>
+      <a href="/">Queue</a>
+      {% if p is defined %}
+      <span class="nav-name">{{ p.name }}</span>
+      {% if p.phone %}<span class="nav-phone">{{ phone_link(p.phone) }}</span>{% endif %}
+      <a href="/p/{{ p.place_id }}">Profile</a>
+      <a href="/p/{{ p.place_id }}/script">Script</a>
+      <a href="/p/{{ p.place_id }}/email">Email</a>
+      <a href="/p/{{ p.place_id }}/notes">Notes</a>
+      {% if has_internal_report %}<a href="/p/{{ p.place_id }}/report/internal" target="_blank" rel="noopener">Report</a>{% endif %}
+      <a href="/p/{{ p.place_id }}/history">History</a>
+      {% endif %}
+      <span class="nav-refs">
+        <a href="/ref">Reference:</a>
+        {% for name in reference_names %}<a href="/ref/{{ name }}">{{ name }}</a>{% endfor %}
+      </span>
+    </nav>
+    {% if csv_age is defined %}<span class="csv-age">CSV written {{ csv_age }}</span>{% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/desk.js"></script>
+</body>
+</html>

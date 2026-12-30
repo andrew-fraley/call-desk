@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{% block title %}Queue · call-desk{% endblock %}
+{% block content %}
+{% if banner %}<p class="notice ok">{{ banner }}</p>{% endif %}
+<h1>Due <span class="count">{{ due|length }}</span></h1>
+{% with rows=due, empty="Nothing due today." %}{% include "_rows.html.j2" %}{% endwith %}
+
+<h1>New <span class="count">{{ new|length }}</span></h1>
+{% with rows=new, empty="No new prospects." %}{% include "_rows.html.j2" %}{% endwith %}
+{% endblock %}

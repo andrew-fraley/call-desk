@@ -1,0 +1,71 @@
+{% extends "base.html.j2" %}
+{% from "_phone.html.j2" import phone_link %}
+{% macro field(label, value) %}<dt>{{ label }}</dt><dd>{{ value if value not in (none, "") else "—" }}</dd>{% endmacro %}
+{% block title %}{{ p.name }} · call-desk{% endblock %}
+{% block content %}
+<h1>{{ p.name }}</h1>
+<p class="muted">{{ p.category or "No category" }} · tier {{ p.tier or "-" }} · score {{ "%.0f"|format(p.score) if p.score is not none else "-" }} · {{ p.zone }}</p>
+
+<section>
+  <h2>Contact</h2>
+  <dl>
+    <dt>Phone</dt>
+    <dd>{{ phone_link(p.phone, "—") }}</dd>
+    <dt>Website</dt>
+    <dd>{% if safe_link(p.website) %}<a href="{{ p.website }}" target="_blank" rel="noopener noreferrer">{{ p.website }}</a>{% else %}{{ p.website or "—" }}{% endif %}</dd>
+    <dt>Best email</dt>
+    <dd>{{ p.email_best or "—" }}{% if p.email_best and p.email_is_generic == "yes" %} <span class="badge">generic</span>{% endif %}</dd>
+    {{ field("Owner", p.owner_name) }}
+    {{ field("Rating", (p.rating ~ " (" ~ p.review_count ~ " reviews)") if p.rating else "") }}
+  </dl>
+</section>
+
+<section>
+  <h2>Search facts</h2>
+  <dl>
+    {{ field("Maps position", p.best_position) }}
+    {{ field("Organic rank", p.organic_rank) }}
+    {{ field("Website on Maps", p.website_on_maps) }}
+    {{ field("No website", p.no_website) }}
+  </dl>
+</section>
+
+<section>
+  <h2>Cadence</h2>
+  <dl>
+    {{ field("Last event", p.last_event) }}
+    {{ field("Next step", p.next_action) }}
+    <dt>Due</dt>
+    <dd>{% if p.due_date %}{{ p.due_date.isoformat() }} ({{ due_label(p.due_date, today) }}){% else %}—{% endif %}</dd>
+  </dl>
+  <p><a href="/p/{{ p.place_id }}/history">Full event history</a></p>
+</section>
+
+<section>
+  <h2>Site audit <span class="badge">{{ p.audit_state.value }}</span></h2>
+  {% if note %}<p class="notice">{{ note }}</p>{% endif %}
+  {% if p.audit %}
+  <dl>
+    {{ field("Score", p.sa_score) }}
+    {{ field("Status", p.audit.sa_status) }}
+    {{ field("Coverage", p.audit.sa_coverage) }}
+    {{ field("Provisional", p.audit.sa_provisional) }}
+    {{ field("Needs manual review", p.audit.sa_needs_manual_review) }}
+    {{ field("Mobile PageSpeed", p.audit.psi_mobile) }}
+    {{ field("Audited at", p.audit.audited_at) }}
+    <dt>Report</dt>
+    <dd>
+      {%- if has_internal_report or has_client_report %}
+      {% if has_internal_report %}<a href="/p/{{ p.place_id }}/report/internal" target="_blank" rel="noopener">Internal report</a>{% endif %}
+      {% if has_client_report %}<a href="/p/{{ p.place_id }}/report" target="_blank" rel="noopener">Client report</a>{% endif %}
+      {%- elif p.audit.report_path %}{{ p.audit.report_path }} <span class="muted">(file not found)</span>
+      {%- else %}—{% endif -%}
+    </dd>
+  </dl>
+  {% if p.top_findings %}
+  <h3>Top findings</h3>
+  <ol>{% for finding in p.top_findings %}<li>{{ finding }}</li>{% endfor %}</ol>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

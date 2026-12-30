@@ -1,0 +1,19 @@
+Subject: {{business_name}} on Google
+
+Hi there,
+
+I'll be upfront: this is a cold email. I came across {{business_name}} on Google Maps and noticed the listing doesn't link to a website.
+
+I build and look after websites for accounting and tax practices. A simple site gives people who find you on Maps somewhere to learn about your services before they call.
+
+I'm also taking on three founding clients: a free website build plus six months of hosting and SEO work, in return for honest feedback and a testimonial.
+
+Would it be worth a short call to see if it's a fit?
+
+--
+{{my_name}}
+[edit: your business name]
+[edit: your phone number]
+[edit: your mailing address]
+
+Not interested? Reply "no thanks" and I won't email again.

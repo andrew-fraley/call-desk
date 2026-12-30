@@ -1,0 +1,12 @@
+row_key,name,url_raw,site_key,input_status,sa_status,sa_score,sa_coverage,sa_provisional,sa_critical_count,sa_major_count,sa_top_findings,sa_summary_text,sa_report_path,sa_platform,sa_psi_mobile,sa_https_ok,sa_viewport,sa_phone_visible,sa_click_to_call,sa_contact_form,sa_copyright_year,sa_needs_manual_review,sa_audited_at,sa_tool_version,sa_score_version
+PID_AUDITED,,https://aardvark.example,,audit,complete,62,1.00,no,,,No HTTPS | Slow on mobile | No contact form,"Hi,\n\nI looked at aardvark.example.\nThree things stood out.",reports/PID_AUDITED.html,,48,,,,,,,no,2026-11-19T11:00:00+00:00,,
+PID_FAILED,,http://birch.example,,audit,unreachable,0,1.00,no,,,,,reports/PID_FAILED.html,,48,,,,,,,no,2026-11-19T11:00:00+00:00,,
+PID_BLOCKED,,https://cedar.example,,audit,blocked,,,,,,,,,,,,,,,,,,2026-11-19T11:00:00+00:00,,
+PID_SHARED,,https://shared.example,,duplicate,complete,49,1.00,no,,,Missing title tag,Shared summary.,reports/PID_SHARED.html,,48,,,,,,,no,2026-11-19T11:00:00+00:00,,
+PID_NOSITE,,,,no_website,,,,,,,,,,,,,,,,,,,,,
+PID_SKIPPED,,https://chain.example,,skipped_not_target,,,,,,,,,,,,,,,,,,,,,
+PID_CHANGED,,https://old-grove.example,,audit,complete,70,1.00,no,,,Old finding,Old summary.,reports/PID_CHANGED.html,,48,,,,,,,no,2026-11-19T11:00:00+00:00,,
+PID_REPEAT,,https://hazel.example,,audit,complete,75,1.00,no,,,Newer finding,Newer summary.,reports/PID_REPEAT.html,,48,,,,,,,no,2026-11-10T09:00:00+00:00,,
+PID_REPEAT,,https://hazel.example,,audit,complete,40,1.00,no,,,Older finding,Older summary.,reports/PID_REPEAT.html,,48,,,,,,,no,2026-11-01T09:00:00+00:00,,
+PID_DUE_PAST,,https://ivy.example,,audit,complete,66,1.00,no,,,One finding,Ivy summary.,reports/PID_DUE_PAST.html,,48,,,,,,,no,2026-11-19T11:00:00+00:00,,
+PID_NOT_A_PROSPECT,,https://orphan.example,,audit,complete,50,1.00,no,,,,,reports/PID_NOT_A_PROSPECT.html,,48,,,,,,,no,2026-11-19T11:00:00+00:00,,

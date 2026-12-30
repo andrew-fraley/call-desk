@@ -1,0 +1,6 @@
+{# Click-to-call (SPEC §5.7): the CSV's text as shown, the link from digits only. #}
+{% macro phone_link(phone, empty="-") -%}
+{%- set href = tel_link(phone) -%}
+{%- if href %}<a class="tel" href="{{ href }}" title="Call with your phone app">{{ phone }}</a>
+{%- else %}{{ phone or empty }}{% endif -%}
+{%- endmacro %}

@@ -1,0 +1,7 @@
+{% extends "base.html.j2" %}
+{% block title %}Error · call-desk{% endblock %}
+{% block content %}
+<h1>{{ "Not found" if status == 404 else "Something went wrong" }}</h1>
+<p class="notice error">{{ message }}</p>
+<p><a href="/">Back to the queue</a></p>
+{% endblock %}

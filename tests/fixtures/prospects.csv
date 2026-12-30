@@ -1,0 +1,15 @@
+﻿tier,score,name,website,website_on_maps,phone,email_best,email_is_generic,owner_name,category,rating,review_count,best_position,organic_rank,no_website,https,has_viewport,psi_mobile,copyright_year,issues,opener,screenshot_mobile,last_event,next_action,due_date,place_id
+A,70.0,Aardvark Bookkeeping,https://aardvark.example/,yes,(555) 010-0000,hello@aardvark.example,yes,Pat Example,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_AUDITED
+B,55.0,Birch Tax Service,http://birch.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_FAILED
+B,54.0,Cedar Payroll,https://cedar.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_BLOCKED
+B,50.0,Dogwood Accounting,https://www.shared.example/,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_SHARED
+C,40.0,Elm Street Taxes,,no,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,yes,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_NOSITE
+A,80.0,Nationwide Tax Chain,https://chain.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_SKIPPED
+C,30.0,"Fir & Sons, CPAs",https://fir.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_NOAUDIT
+B,52.0,Grove Ledger,https://new-grove.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_CHANGED
+C,35.0,Hazel Books,https://hazel.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,,email_1,,PID_REPEAT
+B,60.0,Ivy Accounts,https://ivy.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,email_1 (2026-11-01),call_1,2026-11-10,PID_DUE_PAST
+A,45.0,Juniper Tax,https://juniper.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,email_1 (2026-11-12),call_1,2026-11-19,PID_DUE_TODAY
+A,90.0,Kale Finance,https://kale.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,email_1 (2026-11-18),call_1,2026-11-25,PID_DUE_FUTURE
+,,Larch Bookkeeping,https://larch.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,email_1 (2026-11-11),email_2,2026-11-18,PID_DUE_NOTIER
+A,75.0,Maple Tax Pros,https://maple.example,yes,(555) 010-0000,,,,Accountant,4.5,12,4,not in top 10,no,,,,,SHOULD NOT BE SHOWN,,,no_interest (2026-11-05),,,PID_STOPPED

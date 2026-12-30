@@ -1,0 +1,7 @@
+{% extends "base.html.j2" %}
+{% block title %}History · {{ p.name }} · call-desk{% endblock %}
+{% block content %}
+<h1>History: {{ p.name }}</h1>
+{% if not result.ok %}<p class="notice error">Could not load the history.</p>{% endif %}
+<pre class="history">{{ result.output }}</pre>
+{% endblock %}

@@ -1,0 +1,19 @@
+Subject: {{website_domain}} and getting found
+
+Hi there,
+
+I'll be upfront: this is a cold email. I build and look after websites for accounting and tax practices, and I ran a quick automated check on {{website_domain}}. Nothing serious came up, so this isn't a "your site is broken" email.
+
+Where I can help a practice like {{business_name}} is the next step: showing up when people nearby search for help with their taxes or books, and turning those visitors into enquiries.
+
+I'm also taking on three founding clients: a free website build plus six months of hosting and SEO work, in return for honest feedback and a testimonial.
+
+Would it be worth a short call to see if it's a fit?
+
+--
+{{my_name}}
+[edit: your business name]
+[edit: your phone number]
+[edit: your mailing address]
+
+Not interested? Reply "no thanks" and I won't email again.

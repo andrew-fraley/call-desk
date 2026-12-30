@@ -1,0 +1,29 @@
+# Secrets / machine paths
+.env
+
+# Local runtime data (CSVs, notes, spikes) - never commit
+data/
+output/
+scratch/
+notes/
+desk-docs/
+
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+.vscode/
+.idea/
+
+
+# Operating-system junk files
+.DS_Store
+Thumbs.db
+desktop.ini
+._*

@@ -1,0 +1,28 @@
+# call-desk structure config. Contains no personal paths (those live in .env).
+
+zones:                      # one entry per zone; see README "Add a zone"
+  - slug: demo-town         # the zone folder name used by zone-prospector and site-audit
+    prospects_csv: output/demo-town/prospects.csv     # relative to PROSPECTOR_DIR
+    audits_csv: output/demo-town/audits.csv         # relative to SITE_AUDIT_DIR
+
+script: call-script.md      # in DOCS_DIR
+reference:                  # URL name -> file in DOCS_DIR (only these are served)
+  pricing: pricing.md
+  promo: promo.md
+  agreement: engagement-agreement.md
+  objections: objections.md
+
+call_results: [connected, voicemail, gatekeeper, no_answer]   # goes into the note only
+stop_events: [replied, booked, no_interest, bounced, do_not_contact, skip]
+my_name: Your Name          # merge field {{my_name}}
+dial_country_code: "1"      # added to 10-digit phone numbers for click-to-call (tel:) links
+
+email_templates:            # in DOCS_DIR, plain text; starters in examples/email-*.example.txt
+  email_1:                  # the first email has one template per situation
+    findings: email-1-findings.txt
+    clean_site: email-1-clean-site.txt
+    no_website: email-1-no-website.txt
+    general: email-1-general.txt
+  email_2: email-2.txt
+  email_3: email-3.txt
+  after_call: email-after-call.txt

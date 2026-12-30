@@ -1,0 +1,21 @@
+Subject: a quick note about {{website_domain}}
+
+Hi there,
+
+I'll be upfront: this is a cold email. I build and look after websites for accounting and tax practices, and I ran a quick automated check on {{website_domain}}. One thing stood out:
+
+{{top_finding}}
+
+I thought you'd want to know, since your website is often where a potential client decides whether to call.
+
+I'm also taking on three founding clients: a free website build plus six months of hosting and SEO work, in return for honest feedback and a testimonial. If that sounds useful for {{business_name}}, I'm happy to send the details or set up a short call.
+
+Either way, I hope the note above helps.
+
+--
+{{my_name}}
+[edit: your business name]
+[edit: your phone number]
+[edit: your mailing address]
+
+Not interested? Reply "no thanks" and I won't email again.

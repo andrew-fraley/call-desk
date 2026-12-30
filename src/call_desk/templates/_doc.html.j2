@@ -1,0 +1,7 @@
+{% if doc.headings %}
+<nav class="toc">
+  {% for anchor, title in doc.headings %}<a href="#{{ anchor }}">{{ title | safe }}</a>{% endfor %}
+</nav>
+{% endif %}
+{# doc.html was built by merge.render: markdown-it with raw HTML off, merge values escaped. #}
+<article class="doc">{{ doc.html | safe }}</article>
